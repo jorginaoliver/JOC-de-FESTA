@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El joc de los menos muertos</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <div id="sidebar" class="visible">
+    <h2 onclick="mostrarPantalla('pantalla-inicial')">🏠 INICIO</h2>
+    <ul id="llista-navegacio"></ul>
+  </div>
+
+  <div id="contenidor">
+    <div id="pantalla-inicial" class="pantalla visible">
+      <h1>EL JUEGO DE LOS ANTIMUERTOS</h1>
+      <p id="text-intro">TEXT</p>
+      <button onclick="mostrarPantalla('pantalla-jugadors')">COMENZAR</button>
+    </div>
+
+
+    <div id="pantalla-jugadors" class="pantalla">
+      <h2>Introduce los nombres de los jugadores</h2>
+      <input type="text" id="nou-jugador" placeholder="Nom del jugador" />
+      <button onclick="afegirJugador()">Añadir</button>
+      <ul id="llista-jugadors"></ul>
+      <button onclick="generarGrups()">Generar grupos</button>
+      <div id="grups-generats"></div>
+      <button onclick="iniciarJocs()">Comenzar juegos </button>
+    </div>
+    -.
+
+    <!--JOC 1: PARAULA -->
+    <div id="pantalla-paraula" class="pantalla">
+      <h1 id="titol-paraula" class="titol-paraula">LA PALABRA PROHIBIDA</h1>
+      <p id="normes-paraula" class="normes-paraula">A cada jugador le toca una palabra prohibida. Si alguien 
+        la dice... SHOOOT INMEDIATO. Este juego está activo toda la previa, así que cuidado con lo que dices. </p>
+      <div class="botons-paraula">
+        <button onclick="mostrarPantalla('pantalla-error')">➡️ Siguiente juego</button>
+      </div>
+    </div>
+
+
+    <!--JOC 2: ERROR -->
+    <div id="pantalla-error" class="pantalla">
+      <h1 id="titol-error" class="titol-error">EL ERROR</h1>
+      <p id="normes-error" class="normes-error">10 cartas boca abajo. Levantas una y tienes que adivinar si la siguiente es más alta o más baja.
+        Cada vez que falles… SHOT!! Juega con cabeza como el Toni en la rule 🔥
+      </p>
+      <div id="puntuacio-error"></div>
+      <button onclick="guardarPunts('error')">Guardar puntuació</button>
+      <div class="botons-joc">
+        <button onclick="mostrarPantalla('pantalla-paraula')">⬅️ Anterior juego</button>"
+        <button onclick="mostrarPantalla('pantalla-mai')">➡️ Siguiente juego </button>
+      </div>
+    </div>
+   
+
+    <!--JOC 3: JO MAI MAI -->
+    <div id="pantalla-mai" class="pantalla">
+      <h1 id="titol-mai" class="titol-joc">YO NUNCA </h1>
+      <p id="normes-mai" class="normes-joc">Un clásico. Alguien dice: "Yo nunca nunca..." y si tú sí lo has hecho, bebes. (SPOILER: no seran las preguntas de siempre)</p>
+      <div id="puntuacio-mai"></div>
+      <button onclick="guardarPunts('mai')">Guardar puntuació</button>
+      <div class="botons-joc">
+        <button onclick="mostrarPantalla('pantalla-error')">⬅️ Anterior juego</button>
+        <button onclick="mostrarPantalla('pantalla-probabilitat')">➡️ Siguiente juego</button>
+      </div>
+    </div>
+    
+    
+    <!--JOC 4: QUI ÉS MÉS PROBABLE QUE -->
+    <div id="pantalla-probabilitat" class="pantalla">
+      <h1 id="titol-probabilitat" class="titol-joc">QUI ÉS MÉS PROBABLE QUE...</h1>
+      <p id="normes-probabilitat" class="normes-joc">Pregunta tipo: "Quién es más probable que..." y a la cuenta de 3 todos señaláis. Quien tenga
+        más dedos apuntándole... bebe como un campeón. Prepárate para traiciones 😈 </p>
+      <div id="puntuacio-probabilitat"></div>
+      <button onclick="guardarPunts('probabilitat')">Guardar puntuació</button>
+      <div class="botons-joc">
+        <button onclick="mostrarPantalla('pantalla-mai')">⬅️ Anterior juego</button>
+        <button onclick="mostrarPantalla('pantalla-dni')">➡️ Siguiente juego</button>
+      </div>
+        
+    </div>
+
+    <!-- Joc 5: DNI -->
+    <div id="pantalla-dni" class="pantalla">
+      <h1 id="titol-dni" class="titol-joc">EL DNI</h1>
+      <p id="normes-dni" class="normes-joc"> Cada jugador elige un DNI. Se hacen preguntas o retos como si fueras esa persona. Si adivinas el DNI de alguien, ese bebe 1 SHOT, si fallas bebes 2. 🕵🏽‍♂️</p>
+      <div id="puntuacio-dni"></div>
+      <button onclick="guardarPunts('dni')">Guardar puntuació</button>
+      <div class="botons-joc">
+        <button onclick="mostrarPantalla('pantalla-probabilitat')">⬅️ Anterior juego</button>
+        <button onclick="mostrarPantalla('pantalla-rellotge')">➡️ Siguiente juego</button>
+      </div>
+    </div>
+
+    <!-- JOC 6: RELLOTGE -->
+    <div id="pantalla-rellotge" class="pantalla">
+      <h1 id="titol-rellotge" class="titol-joc">EL RELOJ</h1>
+      <p id="normes-rellotge" class="normes-joc">Dos voluntarios son las manecillas de un reloj imaginario en el suelo. 
+        Se dice una hora, y hay que formar esa hora lo más rápido posible. El equipo más lento.. SHOT!!! 🕒</p>
+      <div id="puntuacio-rellotge"></div>
+      <button onclick="guardarPunts('rellotge')">Guardar puntuació</button>
+      <div class="botons-joc">
+        <button onclick="mostrarPantalla('pantalla-dni')">⬅️ Anterior juego</button>
+        <button onclick="mostrarPantalla('pantalla-mimica')">➡️ Siguiente juego</button>
+      </div>
+    </div>
+
+    <!-- Joc 7: Mímica -->
+    <div id="pantalla-mimica" class="pantalla">
+      <h1 id="titol-mimica" class="titol-joc">MÍMICA EN FILA</h1>
+      <p id="normes-mimica" class="normes-joc"> El último jugador ve una palabra y hace mímica. Solo el de delante puede mirarlo y repetir la mímica...así hasta el primero. SPOILER: nadie acierta nada y todos acaban bebiendo. 🤡</p>
+      <div id="puntuacio-mimica"></div>
+      <button onclick="guardarPunts('mimica')">Guardar puntuació</button>
+      <div class="botons-joc">
+        <button onclick="mostrarPantalla('pantalla-rellotge')">⬅️ Anterior juego</button>
+        <button onclick="mostrarPantalla('pantalla-numero')">➡️ Siguiente juego</button>
+      </div>
+    </div>
+
+    <!-- Joc 8: Número 5 -->
+    <div id="pantalla-numero" class="pantalla">
+      <h1 id="titol-numero" class="titol-joc">EL NÚMERO 5</h1>
+      <p id="normes-numero" class="normes-joc"> Se cuenta en voz alta. Si toca ese número, aplaudes en vez de decir el número. Si alguien falla... SHOT!! Añade más normas a otros números y verás cómo el caos se multiplica 🤯.
+      </p>
+      <div id="puntuacio-numero"></div>
+      <button onclick="guardarPunts('numero')">Guardar puntuació</button>
+      <div class="botons-joc">
+        <button onclick="mostrarPantalla('pantalla-mimica')">⬅️ Anterior juego</button>
+        <button onclick="mostrarPantalla('pantalla-fan')">➡️ Siguiente juego</button>
+      </div>
+    </div>
+
+    <!-- Joc 9: El Fan -->
+    <div id="pantalla-fan" class="pantalla">
+      <h1 id="titol-fan" class="titol-joc">EL FAN</h1>
+      <p id="normes-fan" class="normes-joc">Piedra, papel o tijera. Si pierdes, te conviertes en el fan del ganador y lo sigues. Al final hay un rey supremo rodeado de fans. El último perdedor va a tener que beber 🗿📄✂️. </p>
+      <div id="puntuacio-fan"></div>
+      <button onclick="guardarPunts('fan')">Guardar puntuació</button>
+      <div class="botons-joc">
+        <button onclick="mostrarPantalla('pantalla-numero')">⬅️ Anterior juego</button>
+        <button onclick="mostrarPantalla('pantalla-inicial')">🏠 Tornar a l'inici</button>
+        <button onclick="mostrarPantalla('pantalla-puntuacio')">🏁 Anar a puntuació</button>
+      </div>
+    </div>
+
+    <!-- Pantalla de puntuació final -->
+    <div id="pantalla-puntuacio" class="pantalla">
+      <h1 class="titol-joc">PUNTUACIÓ FINAL</h1>
+      <p class="normes-joc">Introdueix els punts de cada jugador (més punts = més begut!)</p>
+      <div id="resultat-ranquing" class="normes-joc" style="margin-top: 30px;"></div>
+    </div>
+
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
